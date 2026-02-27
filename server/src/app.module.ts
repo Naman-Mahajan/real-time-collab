@@ -5,7 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { EditorGateway } from './editor/editor.gateway';
 
 @Module({
-  imports: [TypeOrmModule.forRoot({
+  imports: [
+    TypeOrmModule.forRoot({
   type: 'postgres',
   host: 'localhost',
   port: 5432,
@@ -14,7 +15,8 @@ import { EditorGateway } from './editor/editor.gateway';
   database: 'realtime_collab',
   autoLoadEntities: true,
   synchronize: true,
-})],
+})
+],
   controllers: [AppController],
   providers: [AppService, EditorGateway],
 })
